@@ -93,38 +93,38 @@ $permintaanTerbaru = $db->sql("
                                 </tr>
                             </thead>
                             <tbody>
-<?php if (empty($permintaanTerbaru)) { ?>
-    <tr>
-        <td colspan="5" class="text-center">Belum ada permintaan.</td>
-    </tr>
-<?php } else {
-    foreach ($permintaanTerbaru as $p) {
-        $buyer = $db->get("users", [
-            "id_user" => $p['id_user']
-        ]);
-        $produk = "-";
-        if (!empty($p['id_panen'])) {
-            $gabah = $db->get("panen_gabah", [
-                "id_panen" => $p['id_panen']
-            ]);
-            $produk = $gabah['jenis_gabah'];
-        } elseif (!empty($p['id_beras'])) {
-            $beras = $db->get("panen_beras", [
-                "id_beras" => $p['id_beras']
-            ]);
-            $produk = $beras['jenis_beras'];
-        }
-?>
-    <tr>
-        <td><?= $buyer['nama'] ?></td>
-        <td><?= $produk ?></td>
-        <td><?= $p['jumlah_diminta'] ?> kg</td>
-        <td><?= $p['tanggal_permintaan'] ?></td>
-        <td><?= $p['status'] ?></td>
-    </tr>
-<?php
-    }
-} ?>
+                                <?php if (empty($permintaanTerbaru)) { ?>
+                                    <tr>
+                                        <td colspan="5" class="text-center">Belum ada permintaan.</td>
+                                    </tr>
+                                <?php } else {
+                                    foreach ($permintaanTerbaru as $p) {
+                                        $buyer = $db->get("users", [
+                                            "id_user" => $p['id_user']
+                                        ]);
+                                        $produk = "-";
+                                        if (!empty($p['id_panen'])) {
+                                            $gabah = $db->get("panen_gabah", [
+                                                "id_panen" => $p['id_panen']
+                                            ]);
+                                            $produk = $gabah['jenis_gabah'];
+                                        } elseif (!empty($p['id_beras'])) {
+                                            $beras = $db->get("panen_beras", [
+                                                "id_beras" => $p['id_beras']
+                                            ]);
+                                            $produk = $beras['jenis_beras'];
+                                        }
+                                ?>
+                                    <tr>
+                                        <td><?= $buyer['nama'] ?></td>
+                                        <td><?= $produk ?></td>
+                                        <td><?= $p['jumlah_diminta'] ?> kg</td>
+                                        <td><?= $p['tanggal_permintaan'] ?></td>
+                                        <td><?= $p['status'] ?></td>
+                                    </tr>
+                                <?php
+                                    }
+                                } ?>
                             </tbody>
                         </table>
                     </div>
